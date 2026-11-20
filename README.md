@@ -108,18 +108,17 @@ stegno/
     │       ├── analysis.rs     PSNR, MSE, bit plane, difference image
     │       ├── chi_square.rs   chi-square attack and curve
     │       └── experiment.rs   measurement series, CSV
-    ├── stegno-gui/         desktop app (egui / eframe)
-    │   └── src/
-    │       ├── main.rs         opens the window
-    │       ├── app.rs          app state and tab bar
-    │       ├── tab_hide.rs
-    │       ├── tab_reveal.rs
-    │       ├── tab_analysis.rs
-    │       └── tab_experiment.rs
-    └── stegno-cli/         command line tool (hide, reveal, analyze, experiment)
+    └── stegno-gui/         desktop app (egui / eframe)
+        └── src/
+            ├── main.rs         opens the window
+            ├── app.rs          app state and tab bar
+            ├── tab_hide.rs
+            ├── tab_reveal.rs
+            ├── tab_analysis.rs
+            └── tab_experiment.rs
 ```
 
-The GUI and the CLI only call functions from `stegno-core`. All calculations
+The GUI only calls functions from `stegno-core`. All calculations
 live in the core, so they can be tested without a window.
 
 ## Build and run
@@ -130,7 +129,6 @@ and a C linker (Linux: `gcc`, Windows: Visual Studio Build Tools).
 ```sh
 cargo run -p stegno-gui              # start the app
 cargo run -p stegno-gui --release    # optimized, use for large images
-cargo run -p stegno-cli              # command line tool
 cargo test                           # run all tests
 cargo build --release                # build, result in target/release/
 ```

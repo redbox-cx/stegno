@@ -2,9 +2,8 @@
 //!
 //! All the logic of Stegno lives here: hiding and revealing messages,
 //! encryption and the analysis (PSNR, MSE, chi-square). This crate knows
-//! nothing about the user interface. The GUI (`stegno-gui`) and the command
-//! line tool (`stegno-cli`) both use it, and everything can be tested with
-//! `cargo test` without opening a window.
+//! nothing about the user interface. The GUI (`stegno-gui`) uses it, and
+//! everything can be tested with `cargo test` without opening a window.
 //!
 //! Every module below is still empty. Its doc comment describes what belongs
 //! in it.

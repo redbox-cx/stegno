@@ -1,7 +1,0 @@
-[package]
-name = "stegno-cli"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]
-stegno-core = { version = "0.1.0", path = "../stegno-core" }
