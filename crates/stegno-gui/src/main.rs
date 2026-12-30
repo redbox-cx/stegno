@@ -5,9 +5,11 @@
 
 mod app;
 mod tab_analysis;
-mod tab_experiment;
 mod tab_hide;
 mod tab_reveal;
+mod theme;
+mod widgets;
+mod worker;
 
 use eframe::egui;
 

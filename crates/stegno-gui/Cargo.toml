@@ -2,7 +2,10 @@
 name = "stegno-gui"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.95"
 
 [dependencies]
 eframe = "=0.37.0"
+egui_plot = "=0.38.0" # 0.39 does not work with eframe 0.37
+rfd = "=0.18.0"
 stegno-core = { version = "0.1.0", path = "../stegno-core" }
