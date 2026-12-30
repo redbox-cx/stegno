@@ -2,16 +2,15 @@
 
 use eframe::egui;
 
-use crate::{tab_analysis, tab_experiment, tab_hide, tab_reveal};
+use crate::{tab_analysis, tab_hide, tab_reveal};
 
-/// The four tabs of Stegno.
+/// The three tabs of Stegno.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 enum Tab {
     #[default]
     Hide,
     Reveal,
     Analysis,
-    Experiment,
 }
 
 /// Everything the app has to remember between two frames.
@@ -31,7 +30,6 @@ impl eframe::App for StegnoApp {
                 ui.selectable_value(&mut self.current_tab, Tab::Hide, "Hide");
                 ui.selectable_value(&mut self.current_tab, Tab::Reveal, "Reveal");
                 ui.selectable_value(&mut self.current_tab, Tab::Analysis, "Analysis");
-                ui.selectable_value(&mut self.current_tab, Tab::Experiment, "Experiment");
             });
         });
 
@@ -39,7 +37,6 @@ impl eframe::App for StegnoApp {
             Tab::Hide => tab_hide::show(ui),
             Tab::Reveal => tab_reveal::show(ui),
             Tab::Analysis => tab_analysis::show(ui),
-            Tab::Experiment => tab_experiment::show(ui),
         });
     }
 }

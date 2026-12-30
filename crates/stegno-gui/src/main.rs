@@ -5,7 +5,6 @@
 
 mod app;
 mod tab_analysis;
-mod tab_experiment;
 mod tab_hide;
 mod tab_reveal;
 
