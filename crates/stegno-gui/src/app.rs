@@ -2,7 +2,9 @@
 
 use eframe::egui;
 
-use crate::{tab_analysis, tab_hide, tab_reveal};
+use crate::tab_analysis::AnalysisTab;
+use crate::tab_hide::HideTab;
+use crate::tab_reveal::RevealTab;
 
 /// The three tabs of Stegno.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -13,11 +15,14 @@ enum Tab {
     Analysis,
 }
 
-/// Everything the app has to remember between two frames.
-/// TODO: add the state of each tab here (loaded image, password, ...).
+/// Everything the app has to remember between two frames. Every tab keeps its
+/// own state here, so nothing is lost when the user switches tabs.
 #[derive(Default)]
 pub struct StegnoApp {
     current_tab: Tab,
+    hide: HideTab,
+    reveal: RevealTab,
+    analysis: AnalysisTab,
 }
 
 impl eframe::App for StegnoApp {
@@ -34,9 +39,9 @@ impl eframe::App for StegnoApp {
         });
 
         egui::CentralPanel::default_margins().show(ui, |ui| match self.current_tab {
-            Tab::Hide => tab_hide::show(ui),
-            Tab::Reveal => tab_reveal::show(ui),
-            Tab::Analysis => tab_analysis::show(ui),
+            Tab::Hide => self.hide.ui(ui),
+            Tab::Reveal => self.reveal.ui(ui),
+            Tab::Analysis => self.analysis.ui(ui),
         });
     }
 }
