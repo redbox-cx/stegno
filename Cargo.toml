@@ -7,3 +7,8 @@ resolver = "3"
 # and is easy to debug, but loading a 12-megapixel photo no longer takes ages.
 [profile.dev.package."*"]
 opt-level = 2
+
+# Our own core gets the same treatment: it loops over every colour value, which
+# is far too slow without optimizations.
+[profile.dev.package.stegno-core]
+opt-level = 2
